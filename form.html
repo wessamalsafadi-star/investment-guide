@@ -40,6 +40,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 /* ============================================================
    TOKENS — identical to index.html so the two files read as one
    ============================================================ */
+   /* iOS Safari zooms into any focused field under 16px, so hold form controls at 16px on iOS only */
+@supports (-webkit-touch-callout:none){
+  input, select, textarea{ font-size:16px !important; }
+}
 :root{
   --slate:#1f343f; --denim:#335c82; --powder:#7BA0B2; --sand:#e0bb9e; --mist:#ede8e4; --salmon:#f3777a;
   --ink:var(--slate); --ink-2:#4B5E68; --line:rgba(31,52,63,.18); --line-light:rgba(255,255,255,.28);
@@ -337,14 +341,14 @@ body:not(.is-intro) .page{ display:none; }
   .page .ms-pct{ left:123px; top:0; width:24px; text-align:center; }
   .page .ms-end-label{ left:177.82px; top:10px; }
 
-  .page .media{ flex:none; align-self:auto; width:100%; aspect-ratio:400/396; }
+  .page .media{ flex:none; align-self:auto; width:100%; aspect-ratio:400/396; height: 300px; }
 .page .media img{ top:0; left:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:50% 50%; }
   .page .content{ flex:1 1 auto; align-items:center; padding:37px 24px 42px; background:var(--sand); text-align:center; }
   .page .hero{ align-items:center; gap:17px; width:100%; margin-bottom:33px; }
   .page .eyebrow{ height:20px; font-size:14px; line-height:20px; }
   .page .title{ max-width:312px; min-height:140px; font-size:36px; line-height:44px; text-wrap:wrap; }
   .page .lede{ gap:2px; max-width:327px; }
-  .page .cta{ align-self:center; width:calc(100% + 12px); max-width:364px; min-width:0; padding:0 10px; font-size:14px; line-height:17px; }
+  .page .cta{ align-self:center; width:calc(100% + 12px); max-width:364px; min-width:0; padding:0 10px; font-size:14px; line-height:17px; position: fixed; bottom: 50px;}
   .page .time{ font-size:12px; line-height:17px; }
   .page .foot{ align-self:center; width:calc(100% + 16px); max-width:368px; padding-top:13px; }
   .page .foot p{ max-width:327px; margin:0 auto; }
@@ -477,7 +481,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 <div class="app">
   <header class="top">
-    <a class="wordmark" href="#" aria-label="betterhomes">betterhomes</a>
+    <div class="wordmark" aria-label="betterhomes">betterhomes</div>
     <div class="progress" aria-hidden="true">
       <span>Your priorities</span>
       <div class="track"><div class="fill" id="pfill"></div><div class="dot" id="pdot"></div><div class="dot end"></div></div>
@@ -845,9 +849,7 @@ const PANELS = {
 /* ============================================================ RENDER */
 function render(dir = 1){
   const step = UI.step, isResult = step === "result", isIntro = step === "intro";
-  const main = $("#main");
-  main.querySelectorAll(".panel.exit").forEach(p => p.remove());   // anything still sliding out leaves now, so it can never be mistaken for the live panel
-  const prev = $(".panel:not(.exit)", main);                         // the panel actually on screen, never a stale one
+  const main = $("#main"), prev = $(".panel", main);
   UI.ddOpen = null; UI.search = "";                    // the communities dropdowns start closed on every visit
   const el = document.createElement("div");
   el.className = `panel ${isResult ? "result" : ""} ${dir < 0 ? "back" : ""} enter`;
@@ -959,7 +961,6 @@ function showError(){
 
 /* ============================================================ NAVIGATION */
 function go(delta){
-  clearTimeout(advanceTimer);                          // any pending auto-advance is cancelled by whichever navigation happens first
   const list = steps(), i = list.indexOf(UI.step);
   if (delta > 0){
     if (!valid(UI.step)){ UI.showErr = true; if (UI.step === "contact") rerender(); else showError(); return; }

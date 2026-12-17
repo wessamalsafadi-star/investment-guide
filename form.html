@@ -159,6 +159,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ o
 .openchip{ margin-top:1.6rem; }
 .openchip .opt{ border-bottom:1px solid var(--line); }
 
+/* communities, question 02 — "I’m open to suggestions" first, then one group per city in scope: the city's top
+   communities as tick-rows and an "Other" row that opens a search over the remaining communities (TOP_COMMUNITIES in the script). */
+.opts.openchip{ margin-top:2rem; }
+.cgrid{ display:grid; gap:0 3rem; align-items:start; max-width:62rem; }
+.cgrid.two{ grid-template-columns:1fr 1fr; }
+.ccol{ min-width:0; }
+.ccol .group-t{ margin-top:2.2rem; padding-bottom:.7rem; border-bottom:0; }
+.ccol .opts{ margin-top:0; }
+.dd.other .trigger{ display:grid; grid-template-columns:1.6rem 1fr; gap:1rem; align-items:center; min-height:0; padding:.8rem 2.8rem .8rem .4rem; font-size:.95rem; background:none; border:0; border-bottom:.5px solid var(--slate); border-radius:0; transition:background .2s; }
+.dd.other .trigger:hover{ background:rgba(255,255,255,.55); }
+.dd.other[data-open="true"] .trigger,.dd.other.has .trigger{ background:#fff; border-radius:6px; }
+.dd.other.has .trigger .body > span:first-child{ font-weight:600; }
+.dd.other .trigger .d{ width:.75rem; height:.75rem; margin-left:.4rem; border:1px solid var(--slate); transform:rotate(45deg); transition:background .2s,transform .2s; }
+.dd.other.has .trigger .d{ background:var(--slate); transform:rotate(45deg) scale(1.25); }
+.dd.other .sub{ display:block; font-size:.82rem; color:var(--ink-2); margin-top:.15rem; }
+.dd.other .tags{ display:flex; flex-wrap:wrap; gap:.45rem; margin-top:.6rem; }
+.dd.other .list{ max-height:15rem; }
+
 /* budget selectors */
 .range{ display:grid; grid-template-columns:1fr auto 1fr; gap:1rem; align-items:end; max-width:46rem; margin:1.6rem 0 0 2.6rem; animation:fade .35s var(--ease); }
 .range .to{ font-family:var(--font-display); font-size:1.4rem; padding-bottom:.6rem; color:var(--ink-2); }
@@ -265,96 +283,64 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ o
 .result .cta svg{ display:block; flex:none; }
 
 /* ============================================================
-   INTRO — the "Investment guide form" design (Figma desktop 1920×1080 / mobile 400×941),
-   carried over verbatim and scoped under .page so its tokens and class names
-   (--sand, .cta, .track, .hero…) never touch the question steps or the result board.
+   INTRO — one headline and one button, centred over the full-bleed photo. Nothing else to read:
+   the page exists to get the visitor into the questions. Scoped under .page so its class names
+   (.cta, .hero…) never touch the question steps or the result board.
    ============================================================ */
-body.is-intro{ background:#EDE8E4; overflow:auto; height:auto; min-height:100%; }
+body.is-intro{ background:#1F343F; overflow:auto; height:auto; min-height:100%; }
 body.is-intro .app{ display:none; }
 body:not(.is-intro) .page{ display:none; }
-
-.page{ --ink:#1F343F; --sand:#EDE8E4; --coral:#F3777A; --coral-hover:#F0646A; --clay:#E0BB9E; --line:rgba(31,52,63,.22);
-  position:relative; display:flex; min-height:100vh; min-height:100dvh; margin:0; background:var(--sand); color:var(--ink);
-  font-family:"IvyEpic",system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:16px; line-height:29px; -webkit-font-smoothing:antialiased; }
-.page *,.page *::before,.page *::after{ box-sizing:border-box; }
-.page p,.page h1{ margin:0; }
-.page button{ font:inherit; }
-
-
-/* ---------- Desktop layout ---------- */
-.page .header{ position:absolute; top:1px; left:0; right:0; height:61px; z-index:2; display:flex; align-items:center; justify-content:space-between; padding:0 60px 3px; background:#fff; }
-.page .logo{ display:block; flex:none; }
-.page .logo--mono{ display:none; }
-
-.page .stepper--wide{ display:flex; align-items:center; }
-.page .stepper--narrow{ display:none; }
-.page .stepper__label{ font-size:12px; line-height:17px; white-space:nowrap; }
-.page .stepper__label--start{ margin-right:11px; }
-.page .track{ position:relative; top:1px; flex:0 1 439px; width:439px; height:20px; margin-right:19px; }
-.page .track > span{ position:absolute; display:block; }
-.page .track__rail{ left:0; right:0; top:9.5px; height:1px; background:rgba(31,52,63,.5); }
-.page .track__fill{ left:0; top:9px; width:36.9%; height:2px; background:var(--ink); }
-.page .track__now{ left:36.9%; top:10px; width:7.27px; height:7.27px; margin:-3.64px 0 0 -3.64px; transform:rotate(45deg); background:var(--ink); }
-.page .track__end{ right:.5px; top:10px; width:10px; height:10px; margin:-5px -5px 0 0; transform:rotate(45deg); background:var(--clay); }
-.page .track__pct{ left:36.9%; top:-16px; transform:translateX(-50%); font-size:12px; line-height:17px; white-space:nowrap; }
-
-.page .media{ position:relative; flex:0 0 42.656%; align-self:stretch; overflow:hidden; }
-.page .media img{ position:absolute; top:0; left:0; display:block; width:100%; height:100%; object-fit:cover; object-position:55.73% 50%; }
-
-.page .content{ flex:1 1 0; min-width:0; display:flex; flex-direction:column; padding:110px 60px 78px 63px; }
-.page .hero{ display:flex; flex-direction:column; gap:19px; }
-.page .eyebrow{ height:40px; font-size:20px; line-height:54px; }
-.page .title{ max-width:762px; min-height:145px; font-family:"IvyMode",Georgia,"Times New Roman",serif; font-weight:400; font-size:64px; line-height:66px; text-wrap:balance; }
-.page .lede{ display:flex; flex-direction:column; gap:10px; }
-.page .cta{ align-self:flex-start; display:inline-flex; align-items:center; justify-content:center; gap:10px; min-width:251px; height:52px; padding:0 27px; border:0; border-radius:4px; background:var(--coral); color:var(--ink); font-size:16px; font-weight:600; line-height:20px; cursor:pointer; }
-.page .cta:hover{ background:var(--coral-hover); }
-.page .cta:focus-visible{ outline:2px solid var(--ink); outline-offset:3px; }
 #aside > div:nth-child(2){display: none;}
 #aside > div > div:nth-child(1){display: none;}
-.page .cta svg{ display:block; flex:none; }
-.page .time{ font-size:14px; line-height:20px; }
-.page .foot{ margin-top:auto; border-top:1px solid var(--line); padding-top:14px; }
+
+.page{ --ink:#1F343F; --coral:#F3777A; --coral-hover:#F68A8C; --clay:#E0BB9E; --gutter:clamp(24px,5.2vw,100px);
+  position:relative; isolation:isolate; display:flex; flex-direction:column; min-height:100vh; min-height:100dvh; margin:0;
+  background:var(--ink); color:#fff; font-family:"IvyEpic",system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+.page *,.page *::before,.page *::after{ box-sizing:border-box; }
+.page p,.page h1,.page ol{ margin:0; }
+.page ol{ padding:0; list-style:none; }
+.page button{ font:inherit; }
+
+/* photo under an even slate wash, a little deeper behind the headline so it reads on any crop */
+.page .media{ position:absolute; inset:0; z-index:-1; overflow:hidden; }
+.page .media picture{ display:block; height:100%; }
+.page .media img{ display:block; width:100%; height:100%; object-fit:cover; object-position:55.73% 50%; animation:introZoom 16s ease-out both; }
+.page .media::after{ content:""; position:absolute; inset:0; background:
+  radial-gradient(ellipse 70% 60% at 50% 52%,rgba(31,52,63,.5) 0%,rgba(31,52,63,0) 100%),
+  linear-gradient(180deg,rgba(31,52,63,.7) 0%,rgba(31,52,63,.5) 30%,rgba(31,52,63,.5) 70%,rgba(31,52,63,.72) 100%); }
+@keyframes introZoom{ from{ transform:scale(1.07); } to{ transform:none; } }
+@keyframes introRise{ from{ opacity:0; transform:translateY(18px); } to{ opacity:1; transform:none; } }
+
+.page .header{ position:absolute; left:0; right:0; top:0; display:flex; justify-content:center; padding:32px var(--gutter) 0; color:#fff; }
+.page .logo{ display:block; flex:none; width:156px; height:auto; }
+.page .logo--mono{ display:none; }
+
+.page .content{ flex:1 1 auto; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:96px var(--gutter); text-align:center; }
+.page .hero{ display:flex; flex-direction:column; align-items:center; gap:clamp(32px,6vh,60px); }
+.page .hero > *{ animation:introRise .7s var(--ease) both; }
+.page .hero > :nth-child(2){ animation-delay:.12s; }
+.page .title{ max-width:14em; font-family:"IvyMode",Georgia,"Times New Roman",serif; font-weight:400; font-size:clamp(40px,min(6vw,11vh),96px); line-height:1.05; text-wrap:balance; }
+
+.page .cta{ display:inline-flex; align-items:center; justify-content:center; gap:18px; height:72px; padding:0 42px 0 44px; border:0; border-radius:4px; background:var(--coral); color:var(--ink); font-size:20px; font-weight:600; line-height:1; white-space:nowrap; cursor:pointer; box-shadow:0 18px 44px -14px rgba(243,119,122,.7); transition:background .2s,transform .25s var(--ease),box-shadow .25s; }
+.page .cta:hover{ background:var(--coral-hover); transform:translateY(-2px); box-shadow:0 22px 48px -14px rgba(243,119,122,.85); }
+.page .cta:active{ transform:none; }
+.page .cta:focus-visible{ outline:2px solid #fff; outline-offset:4px; }
+.page .cta svg{ display:block; flex:none; transition:transform .25s var(--ease); }
+.page .cta:hover svg{ transform:translateX(6px); }
 
 @media (max-width:1200px){
-  .page .content{ padding:110px 40px 56px; }
-  .page .title{ font-size:52px; line-height:56px; }
-  .page .track{ flex-basis:240px; width:240px; }
   .rmain > section{margin-top: 100px}
 }
-
-/* ---------- Mobile layout ---------- */
 @media (max-width:860px){
-  .page{ font-size:14px; line-height:20px; flex-direction:column; background:#fff; }
-  body.is-intro{ background:#fff; }
-
-  .page .header{ top:0; height:72px; padding:0 24px; }
+  .page .media img{ object-position:50% 50%; }
+  .page .header{ padding-top:22px; }
   .page .logo--wide{ display:none; }
-  .page .logo--mono{ display:block; }
-  .page .stepper--wide{ display:none; }
-  .page .stepper--narrow{ display:block; position:relative; flex:none; width:236.82px; height:22.64px; }
-  .page .stepper--narrow > span{ position:absolute; display:block; font-size:8px; line-height:11.2px; white-space:nowrap; }
-  .page .ms-start{ left:0; top:10px; }
-  .page .ms-rail{ left:63.82px; top:17.5px; width:102px; height:1px; background:rgba(31,52,63,.5); }
-  .page .ms-fill{ left:64px; top:16.75px; width:71px; height:1.5px; background:var(--ink); }
-  .page .ms-now{ left:134.87px; top:17.87px; width:5.47px; height:5.47px; margin:-2.74px 0 0 -2.74px; transform:rotate(45deg); background:var(--ink); }
-  .page .ms-end{ left:166.14px; top:17.32px; width:7.52px; height:7.52px; margin:-3.76px 0 0 -3.76px; transform:rotate(45deg); background:var(--clay); }
-  .page .ms-pct{ left:123px; top:0; width:24px; text-align:center; }
-  .page .ms-end-label{ left:177.82px; top:10px; }
-
-  .page .media{ flex:none; align-self:auto; width:100%; aspect-ratio:400/396; height: 300px; }
-.page .media img{ top:0; left:0; width:100%; height:100%; max-width:none; object-fit:cover; object-position:50% 50%; }
-  .page .content{ flex:1 1 auto; align-items:center; padding:37px 24px 42px; background:var(--sand); text-align:center; }
-  .page .hero{ align-items:center; gap:17px; width:100%; margin-bottom:33px; }
-  .page .eyebrow{ height:20px; font-size:14px; line-height:20px; }
-  .page .title{ max-width:312px; min-height:140px; font-size:36px; line-height:44px; text-wrap:wrap; }
-  .page .lede{ gap:2px; max-width:327px; }
-  .page .cta{ align-self:center; width:calc(100% + 12px); max-width:364px; min-width:0; padding:0 10px; font-size:14px; line-height:17px; position: fixed; bottom: 50px;}
-  .page .time{ font-size:12px; line-height:17px; }
-  .page .foot{ align-self:center; width:calc(100% + 16px); max-width:368px; padding-top:13px; }
-  .page .foot p{ max-width:327px; margin:0 auto; }
-    .result .laptop{ width: 80%;}}
-@media (max-width:359px){
-  .page .header{ padding:0 16px; }
+  .page .logo--mono{ display:block; width:40px; }
+  .page .content{ padding:88px 24px; }
+  .page .hero{ width:100%; gap:36px; }
+  .page .title{ font-size:clamp(36px,10.6vw,54px); line-height:1.08; }
+  .page .cta{ width:100%; max-width:420px; height:64px; padding:0 20px; font-size:18px; }
+  .result .laptop{ width: 80%;}
 }
 
 /* ============================================================ RESPONSIVE */
@@ -407,7 +393,7 @@ body:not(.is-intro) .page{ display:none; }
   html{ font-size:12.5px; }
   .counter{ display:none; } .top{ grid-template-columns:auto 1fr; padding:0 1.4rem; }
   .range{ grid-template-columns:1fr; } .range .to{ display:none; }
-  .ddgrid.two{ grid-template-columns:1fr; }
+  .ddgrid.two,.cgrid.two{ grid-template-columns:1fr; }
   .form .phone{ grid-template-columns:8rem 1fr; }
 }
 </style>
@@ -419,63 +405,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <div class="page">
 
+  <div class="media" aria-hidden="true">
+    <picture>
+      <source media="(max-width:860px)" srcset="img/Mobile.png">
+      <img src="img/intro.png" width="2400" height="1792" alt="" fetchpriority="high" decoding="async"
+           onerror="this.onerror=null; this.closest('picture').querySelector('source')?.remove(); this.src='img/intro.png';">
+    </picture>
+  </div>
+
   <header class="header">
+
     <svg class="logo logo--wide" role="img" aria-label="betterhomes" width="131.35" height="20.2" viewBox="0 0 131.35 20.2">
-      <path fill="#1F343F" d="M6.93 7.32C5.76 7.32 4.81 7.73 3.96 8.44L3.96 8.98C4.61 8.46 5.24 8.25 5.9 8.25C6.55 8.25 7.37 8.6 7.84 9.42C8.3 10.24 8.55 11.55 8.55 13.46C8.55 17.06 7.54 19.22 5.68 19.22C3.82 19.22 3.58 18.32 3.22 17.01L3.22 0.05L0 3.28L0 19.38L0.63 19.38L1.86 18.16C2.84 19.06 4.18 19.6 6.09 19.6C9.31 19.6 11.96 16.98 11.96 13.24C11.96 9.5 9.75 7.37 6.93 7.37M63.42 19.36L66.67 19.36L66.67 0L63.42 3.22L63.42 19.36ZM70.58 7.29C69.21 7.29 68.23 7.73 67.38 8.44L67.38 8.93C67.98 8.49 68.58 8.3 69.18 8.3C71.18 8.3 71.21 10.43 71.21 11.22L71.21 20.2L74.43 16.98L74.43 11.47C74.43 8.6 73.01 7.32 70.58 7.32M16.46 12.34L21.57 12.34C21.84 9.5 20.78 7.62 19.25 7.62C17.72 7.62 16.57 9.67 16.46 12.34ZM16.46 12.7L16.46 12.78C16.46 16.57 18.07 18.32 20.4 18.32C22.72 18.32 23.07 17.75 24.16 16.38L24.44 16.55C22.96 18.73 21.02 19.6 18.92 19.6C15.62 19.6 13.13 17.31 13.13 13.68C13.13 10.05 15.81 7.29 19.44 7.29C23.07 7.29 24.6 9.8 24.46 12.7L16.49 12.7L16.46 12.7ZM33.31 18.35C32.24 19.08 31.21 19.63 29.76 19.63C26.92 19.63 26.59 17.64 26.59 16.52L26.59 8.05L25.15 8.05L25.15 7.67L26.54 7.56L29.7 3.49L29.79 3.49L29.79 7.56L34.32 7.56L32.93 8.05L29.76 8.05L29.76 16.63C29.76 17.17 29.76 18.65 31.29 18.65C32.82 18.65 32.35 18.48 33.06 18.1L33.23 18.37L33.31 18.35ZM41.12 18.35C40.05 19.08 39.02 19.63 37.57 19.63C34.73 19.63 34.4 17.64 34.4 16.52L34.4 8.05L32.95 8.05L32.95 7.67L34.35 7.56L37.51 3.49L37.6 3.49L37.6 7.56L41.04 7.56L40.76 8.05L37.6 8.05L37.6 16.63C37.6 17.17 37.6 18.65 39.13 18.65C40.65 18.65 40.19 18.48 40.9 18.1L41.06 18.37L41.12 18.35ZM44.34 12.34L49.45 12.34C49.72 9.5 48.65 7.62 47.12 7.62C45.6 7.62 44.45 9.67 44.34 12.34ZM44.34 12.7L44.34 12.78C44.34 16.57 45.95 18.32 48.27 18.32C50.59 18.32 50.95 17.75 52.04 16.38L52.31 16.55C50.84 18.73 48.9 19.6 46.8 19.6C43.49 19.6 41.01 17.31 41.01 13.68C41.01 10.05 43.68 7.29 47.32 7.29C50.95 7.29 52.48 9.8 52.34 12.7L44.37 12.7L44.34 12.7ZM61.65 7.43L60.8 9.83C60.42 9.64 59.98 9.56 59.63 9.56C58.54 9.56 57.64 10.35 57.28 11.55L57.28 19.39L54.06 19.39L54.06 8.03L57.12 7.26L57.2 7.26L57.2 10.87C57.77 8.71 59.11 7.32 60.69 7.32C62.28 7.32 61.51 7.4 61.65 7.45M84.99 13.54C84.99 9.99 83.93 7.59 82.07 7.59C80.22 7.59 79.23 9.88 79.23 13.41C79.23 16.93 80.3 19.3 82.13 19.3C83.96 19.3 84.97 17.01 84.97 13.54M75.82 13.52C75.82 9.78 78.55 7.29 82.21 7.29C85.87 7.29 88.41 9.61 88.41 13.38C88.41 17.15 85.65 19.6 82.02 19.6C78.39 19.6 75.82 17.28 75.82 13.52ZM108.31 11.49L108.31 19.36L105.06 19.36L105.06 11.17C105.06 10.35 105.06 8.3 103.04 8.3C101.02 8.3 101.4 8.68 100.42 9.77C100.58 10.27 100.64 10.84 100.64 11.49L100.64 19.36L97.42 19.36L97.42 11.17C97.42 10.35 97.42 8.3 95.37 8.3C93.32 8.3 93.81 8.63 92.97 9.53L92.97 19.36L89.75 19.36L89.75 8L92.88 7.24L92.97 7.24L92.97 9.12C93.98 8.05 95.07 7.29 96.82 7.29C98.56 7.29 99.77 7.97 100.31 9.39C101.38 8.16 102.52 7.29 104.49 7.29C106.45 7.29 108.31 8.6 108.31 11.47M113.09 12.34L118.19 12.34C118.47 9.5 117.4 7.62 115.87 7.62C114.34 7.62 113.2 9.67 113.09 12.34ZM113.09 12.7L113.09 12.78C113.09 16.57 114.7 18.32 117.02 18.32C119.34 18.32 119.7 17.75 120.79 16.38L121.06 16.55C119.59 18.73 117.65 19.6 115.55 19.6C112.24 19.6 109.76 17.31 109.76 13.68C109.76 10.05 112.43 7.29 116.06 7.29C119.7 7.29 121.22 9.8 121.09 12.7L113.12 12.7L113.09 12.7ZM122.1 18.73L122.54 17.15C123.41 18.32 124.99 19.33 126.82 19.33C128.65 19.33 129.39 18.54 129.39 17.39C129.39 16.25 128.11 15.56 126.71 15.02L125.78 14.66C124.5 14.17 122.26 13.27 122.26 10.95C122.26 8.63 123.87 7.29 126.88 7.29C129.88 7.29 130.18 7.84 130.75 8.14L130.37 9.53C129.61 8.66 128.24 7.62 126.52 7.62C124.8 7.62 124.23 8.41 124.23 9.39C124.23 10.38 125.62 11.22 126.93 11.71L127.83 12.04C129.09 12.53 131.35 13.41 131.35 15.84C131.35 18.27 129.74 19.63 126.49 19.63C123.25 19.63 122.75 19.14 122.1 18.73Z"/>
+      <path fill="currentColor" d="M6.93 7.32C5.76 7.32 4.81 7.73 3.96 8.44L3.96 8.98C4.61 8.46 5.24 8.25 5.9 8.25C6.55 8.25 7.37 8.6 7.84 9.42C8.3 10.24 8.55 11.55 8.55 13.46C8.55 17.06 7.54 19.22 5.68 19.22C3.82 19.22 3.58 18.32 3.22 17.01L3.22 0.05L0 3.28L0 19.38L0.63 19.38L1.86 18.16C2.84 19.06 4.18 19.6 6.09 19.6C9.31 19.6 11.96 16.98 11.96 13.24C11.96 9.5 9.75 7.37 6.93 7.37M63.42 19.36L66.67 19.36L66.67 0L63.42 3.22L63.42 19.36ZM70.58 7.29C69.21 7.29 68.23 7.73 67.38 8.44L67.38 8.93C67.98 8.49 68.58 8.3 69.18 8.3C71.18 8.3 71.21 10.43 71.21 11.22L71.21 20.2L74.43 16.98L74.43 11.47C74.43 8.6 73.01 7.32 70.58 7.32M16.46 12.34L21.57 12.34C21.84 9.5 20.78 7.62 19.25 7.62C17.72 7.62 16.57 9.67 16.46 12.34ZM16.46 12.7L16.46 12.78C16.46 16.57 18.07 18.32 20.4 18.32C22.72 18.32 23.07 17.75 24.16 16.38L24.44 16.55C22.96 18.73 21.02 19.6 18.92 19.6C15.62 19.6 13.13 17.31 13.13 13.68C13.13 10.05 15.81 7.29 19.44 7.29C23.07 7.29 24.6 9.8 24.46 12.7L16.49 12.7L16.46 12.7ZM33.31 18.35C32.24 19.08 31.21 19.63 29.76 19.63C26.92 19.63 26.59 17.64 26.59 16.52L26.59 8.05L25.15 8.05L25.15 7.67L26.54 7.56L29.7 3.49L29.79 3.49L29.79 7.56L34.32 7.56L32.93 8.05L29.76 8.05L29.76 16.63C29.76 17.17 29.76 18.65 31.29 18.65C32.82 18.65 32.35 18.48 33.06 18.1L33.23 18.37L33.31 18.35ZM41.12 18.35C40.05 19.08 39.02 19.63 37.57 19.63C34.73 19.63 34.4 17.64 34.4 16.52L34.4 8.05L32.95 8.05L32.95 7.67L34.35 7.56L37.51 3.49L37.6 3.49L37.6 7.56L41.04 7.56L40.76 8.05L37.6 8.05L37.6 16.63C37.6 17.17 37.6 18.65 39.13 18.65C40.65 18.65 40.19 18.48 40.9 18.1L41.06 18.37L41.12 18.35ZM44.34 12.34L49.45 12.34C49.72 9.5 48.65 7.62 47.12 7.62C45.6 7.62 44.45 9.67 44.34 12.34ZM44.34 12.7L44.34 12.78C44.34 16.57 45.95 18.32 48.27 18.32C50.59 18.32 50.95 17.75 52.04 16.38L52.31 16.55C50.84 18.73 48.9 19.6 46.8 19.6C43.49 19.6 41.01 17.31 41.01 13.68C41.01 10.05 43.68 7.29 47.32 7.29C50.95 7.29 52.48 9.8 52.34 12.7L44.37 12.7L44.34 12.7ZM61.65 7.43L60.8 9.83C60.42 9.64 59.98 9.56 59.63 9.56C58.54 9.56 57.64 10.35 57.28 11.55L57.28 19.39L54.06 19.39L54.06 8.03L57.12 7.26L57.2 7.26L57.2 10.87C57.77 8.71 59.11 7.32 60.69 7.32C62.28 7.32 61.51 7.4 61.65 7.45M84.99 13.54C84.99 9.99 83.93 7.59 82.07 7.59C80.22 7.59 79.23 9.88 79.23 13.41C79.23 16.93 80.3 19.3 82.13 19.3C83.96 19.3 84.97 17.01 84.97 13.54M75.82 13.52C75.82 9.78 78.55 7.29 82.21 7.29C85.87 7.29 88.41 9.61 88.41 13.38C88.41 17.15 85.65 19.6 82.02 19.6C78.39 19.6 75.82 17.28 75.82 13.52ZM108.31 11.49L108.31 19.36L105.06 19.36L105.06 11.17C105.06 10.35 105.06 8.3 103.04 8.3C101.02 8.3 101.4 8.68 100.42 9.77C100.58 10.27 100.64 10.84 100.64 11.49L100.64 19.36L97.42 19.36L97.42 11.17C97.42 10.35 97.42 8.3 95.37 8.3C93.32 8.3 93.81 8.63 92.97 9.53L92.97 19.36L89.75 19.36L89.75 8L92.88 7.24L92.97 7.24L92.97 9.12C93.98 8.05 95.07 7.29 96.82 7.29C98.56 7.29 99.77 7.97 100.31 9.39C101.38 8.16 102.52 7.29 104.49 7.29C106.45 7.29 108.31 8.6 108.31 11.47M113.09 12.34L118.19 12.34C118.47 9.5 117.4 7.62 115.87 7.62C114.34 7.62 113.2 9.67 113.09 12.34ZM113.09 12.7L113.09 12.78C113.09 16.57 114.7 18.32 117.02 18.32C119.34 18.32 119.7 17.75 120.79 16.38L121.06 16.55C119.59 18.73 117.65 19.6 115.55 19.6C112.24 19.6 109.76 17.31 109.76 13.68C109.76 10.05 112.43 7.29 116.06 7.29C119.7 7.29 121.22 9.8 121.09 12.7L113.12 12.7L113.09 12.7ZM122.1 18.73L122.54 17.15C123.41 18.32 124.99 19.33 126.82 19.33C128.65 19.33 129.39 18.54 129.39 17.39C129.39 16.25 128.11 15.56 126.71 15.02L125.78 14.66C124.5 14.17 122.26 13.27 122.26 10.95C122.26 8.63 123.87 7.29 126.88 7.29C129.88 7.29 130.18 7.84 130.75 8.14L130.37 9.53C129.61 8.66 128.24 7.62 126.52 7.62C124.8 7.62 124.23 8.41 124.23 9.39C124.23 10.38 125.62 11.22 126.93 11.71L127.83 12.04C129.09 12.53 131.35 13.41 131.35 15.84C131.35 18.27 129.74 19.63 126.49 19.63C123.25 19.63 122.75 19.14 122.1 18.73Z"/>
     </svg>
     <svg class="logo logo--mono" role="img" aria-label="betterhomes" width="48" height="40" viewBox="0 0 48 40">
-      <path fill="#1F343F" d="M13.67 14.46C11.38 14.46 9.44 15.28 7.77 16.65L7.77 17.74C9.04 16.73 10.32 16.27 11.6 16.27C13.22 16.27 14.53 16.95 15.44 18.58C16.34 20.21 16.85 22.79 16.85 26.58C16.85 33.75 14.87 37.98 11.22 37.98C8.9 37.98 7.09 36.21 6.36 33.58L6.36 0L0 6.39L0 38.32L1.25 38.32L3.7 35.87C5.63 37.64 8.25 38.72 12.03 38.72C18.39 38.72 23.59 33.54 23.59 26.11C23.59 19.25 19.21 14.46 13.67 14.46M26.3 38.32L32.66 38.32L32.66 0L26.3 6.39L26.3 38.32ZM40.39 14.44C37.72 14.44 35.75 15.33 34.06 16.71L34.06 17.67C35.27 16.79 36.42 16.43 37.64 16.43C41.59 16.43 41.63 20.63 41.63 22.22L41.63 40L48 33.61L48 22.69C48 17.03 45.2 14.44 40.39 14.44"/>
+      <path fill="currentColor" d="M13.67 14.46C11.38 14.46 9.44 15.28 7.77 16.65L7.77 17.74C9.04 16.73 10.32 16.27 11.6 16.27C13.22 16.27 14.53 16.95 15.44 18.58C16.34 20.21 16.85 22.79 16.85 26.58C16.85 33.75 14.87 37.98 11.22 37.98C8.9 37.98 7.09 36.21 6.36 33.58L6.36 0L0 6.39L0 38.32L1.25 38.32L3.7 35.87C5.63 37.64 8.25 38.72 12.03 38.72C18.39 38.72 23.59 33.54 23.59 26.11C23.59 19.25 19.21 14.46 13.67 14.46M26.3 38.32L32.66 38.32L32.66 0L26.3 6.39L26.3 38.32ZM40.39 14.44C37.72 14.44 35.75 15.33 34.06 16.71L34.06 17.67C35.27 16.79 36.42 16.43 37.64 16.43C41.59 16.43 41.63 20.63 41.63 22.22L41.63 40L48 33.61L48 22.69C48 17.03 45.2 14.44 40.39 14.44"/>
     </svg>
 
-    <nav class="stepper stepper--wide" aria-label="Guide progress">
-      <span class="stepper__label stepper__label--start">Your priorities</span>
-      <div class="track" role="progressbar" aria-label="Guide progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42">
-        <span class="track__rail"></span>
-        <span class="track__fill"></span>
-        <span class="track__now"></span>
-        <span class="track__end"></span>
-        <span class="track__pct">42%</span>
-      </div>
-      <span class="stepper__label">Your handbook</span>
-    </nav>
-
-    <div class="stepper stepper--narrow" role="progressbar" aria-label="Guide progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42">
-      <span class="ms-start">Investor Ready</span>
-      <span class="ms-rail"></span>
-      <span class="ms-fill"></span>
-      <span class="ms-now"></span>
-      <span class="ms-end"></span>
-      <span class="ms-pct">42%</span>
-      <span class="ms-end-label">Your handbook</span>
-    </div>
   </header>
-
-  <div class="media">
-    <picture>
-  <source media="(max-width:860px)" srcset="img/Mobile.png">
-  <img src="img/intro.png" width="2400" height="1792" alt="…" fetchpriority="high" decoding="async"
-       onerror="this.onerror=null; this.closest('picture').querySelector('source')?.remove(); this.src='img/intro.png';">
-</picture>
-  </div>
 
   <main class="content">
     <section class="hero">
-      <p class="eyebrow">The UAE’s first-ever personalised investment handbook</p>
       <h1 class="title">Your investment guide, built around your goals.</h1>
-      <div class="lede">
-        <p>Understand demand, explore areas that fit your plans and know what to check before you buy.</p>
-        <p>Answer seven questions to personalise your guide to Dubai, Abu Dhabi or both.</p>
-      </div>
       <button type="button" class="cta" id="intro-cta">
         <span>Personalise my guide</span>
-        <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="#1F343F" stroke-width="1"><path d="M0 6H21.25"/><path d="M15.5 0.5L21.25 6L15.5 11.5"/></svg>
+        <svg aria-hidden="true" width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 7H24.5"/><path d="M18 1L24.5 7L18 13"/></svg>
       </button>
-      <p class="time">About 2 minutes.</p>
     </section>
-
-    <footer class="foot">
-      <p>Backed by in-house data analysis, market research and 40 years of property expertise.</p>
-    </footer>
   </main>
 
 </div>
@@ -546,6 +502,14 @@ const COMMUNITIES = {
   dubai: ["Marina","Emaar Beachfront","Palm Jumeirah","Jumeirah Lake Towers (JLT)","JBR (Jumeirah Beach Residence)","Tecom / Greens","Town Square / Cherrywoods","Damac Hills 2","Mira / Mira Oasis / Serena","Damac Hills","Tilal Al Ghaf (TAG)" /* CONFIRM — grid said "TAG (The Villa area group)"; profile data says Tilal Al Ghaf */,"Dubai Hills Estate","The Villa / Falcon City / Living Legends / Villanova / The Valley","The Sustainable City","Arabian Ranches 1 & 2 / Polo Homes","Arabian Ranches 3","Victory Heights & JGE (Jumeirah Golf Estates)","DIP / Green Community","Emirates Living (Meadows / Springs / Lakes)","JVT / Jumeirah Park / Jumeirah Islands","Jumeirah Village Circle (JVC)","Dubai South / Emaar South / Expo City","Al Furjan / Jebel Ali","Mudon","DIFC","Downtown / Old Town","Business Bay / SZR / Satwa","Meydan / Dubai Creek / Festival City / Culture Village / Sobha Hartland","Jumeirah / Al Barsha / Jumeirah Bay / La Mer / City Walk"],
   abudhabi: ["Al Ghadeer","Al Reem Island","Masdar City","Al Raha Beach","Yas Island","Al Maryah Island","Saadiyat Island"]
 };
+/* Question 02 shows these as tick-rows under "I’m open to suggestions"; every other community in the city sits behind
+   the "Other" search. EDIT HERE to change the top five — names must match COMMUNITIES above exactly, and the order
+   here is the order shown. */
+const TOP_COMMUNITIES = {
+  dubai: ["Marina","Downtown / Old Town","Business Bay / SZR / Satwa","Jumeirah Village Circle (JVC)","Dubai Hills Estate"],
+  abudhabi: ["Yas Island","Saadiyat Island","Al Reem Island","Al Raha Beach","Al Maryah Island"]
+};
+const isTop = c => (TOP_COMMUNITIES[c.city] || []).includes(c.name);
 const slug = (city, name) => city + "_" + name.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
 const CATALOGUE = Object.entries(COMMUNITIES).flatMap(([city, names]) => names.map(name => ({ id: slug(city, name), name, city })));
 const CITY_NAME = { dubai:"Dubai", abudhabi:"Abu Dhabi" };
@@ -738,27 +702,32 @@ const PANELS = {
   communities: () => {
     const cities = A.market === "dubai" ? ["dubai"] : A.market === "abu_dhabi" ? ["abudhabi"] : ["dubai","abudhabi"];
     const open = A.community_mode === "open_to_suggestions", two = cities.length > 1;
-    /* One dropdown per city. When both cities are in scope each gets its own labelled field, so a Dubai pick
-       and an Abu Dhabi pick never sit in the same list. */
-    const field = city => {
-      const name = CITY_NAME[city], dd = UI.ddOpen === city && !open, q = dd ? UI.search.trim().toLowerCase() : "";
-      const items = CATALOGUE.filter(c => c.city === city && (!q || c.name.toLowerCase().includes(q)));
-      const chosen = A.community_ids.map(id => CATALOGUE.find(c => c.id === id)).filter(c => c && c.city === city), n = chosen.length;
+    /* One group per city in scope (two side by side when both cities are in play): the city's top communities as
+       tick-rows, then an "Other" row that opens a search over every remaining community in that city. */
+    const group = city => {
+      const name = CITY_NAME[city], all = CATALOGUE.filter(c => c.city === city);
+      const top = TOP_COMMUNITIES[city].map(n => all.find(c => c.name === n)).filter(Boolean), rest = all.filter(c => !isTop(c));
+      const dd = UI.ddOpen === city, q = dd ? UI.search.trim().toLowerCase() : "";
+      const items = rest.filter(c => !q || c.name.toLowerCase().includes(q));
+      const chosen = A.community_ids.map(id => rest.find(c => c.id === id)).filter(Boolean), n = chosen.length;
+      const tops = top.map(c => { const on = A.community_ids.includes(c.id); return `<button type="button" class="opt" role="checkbox" data-community="${c.id}" aria-pressed="${on}" aria-checked="${on}"><span class="d"></span><span>${h(c.name)}</span></button>`; }).join("");
       const list = items.map(c => `<button type="button" class="item" role="option" data-community="${c.id}" aria-selected="${A.community_ids.includes(c.id)}"><span class="d"></span><span>${h(c.name)}</span></button>`).join("");
       const tags = chosen.map(c => `<span class="tag">${h(c.name)}<button type="button" class="x" data-untag="${c.id}" aria-label="Remove ${h(c.name)}">×</button></span>`).join("");
-      return `<div class="dd ${open ? "disabled" : ""}" data-city="${city}" data-open="${dd}">
-         ${two ? `<span class="lbl">${name}</span>` : ""}
-         <div class="trigger" role="button" tabindex="${open ? -1 : 0}" aria-haspopup="listbox" aria-expanded="${dd}" aria-label="${name} communities">${tags || `<span class="ph">Select one or more ${two ? name + " " : ""}communities</span>`}</div>
+      const other = !rest.length ? "" : `<div class="dd other ${n ? "has" : ""}" data-city="${city}" data-open="${dd}">
+         <div class="trigger" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="${dd}" aria-label="Other ${name} communities">
+           <span class="d"></span><span class="body"><span>Other</span><span class="sub">Search all other ${name} communities</span>${tags ? `<span class="tags">${tags}</span>` : ""}</span></div>
          <div class="menu">
-           <div class="search"><input type="search" class="csearch" placeholder="Search ${name} communities" value="${dd ? h(UI.search) : ""}" aria-label="Search ${name} communities"></div>
+           <div class="search"><input type="search" class="csearch" placeholder="Search other ${name} communities" value="${dd ? h(UI.search) : ""}" aria-label="Search other ${name} communities"></div>
            <div class="list" role="listbox" aria-multiselectable="true">${list || `<div class="empty">No communities match that search.</div>`}</div>
            <div class="foot"><span>${n ? `${n} selected` : "Nothing selected yet"}</span><span class="spacer"></span>${n ? `<button type="button" data-clear="${city}">Clear all</button>` : ""}<button type="button" class="done" data-done="1">Done</button></div>
          </div>
        </div>`;
+      return `<div class="ccol"><div class="group-t">${name} communities <small>Select any that apply</small></div>
+         <div class="opts compact" role="group" aria-label="${name} communities">${tops}</div>${other}</div>`;
     };
-    return head("Any areas already in mind?", two ? "Choose the communities you are considering in each city, or tell us you’re open to suggestions." : "Choose the communities you are considering from the list, or tell us you’re open to suggestions.") +
-      `<div class="ddgrid ${two ? "two" : ""}">${cities.map(field).join("")}</div>
-       <div class="opts compact openchip">${opt("community_mode", "open_to_suggestions", "I’m open to suggestions", open)}</div>`;
+    return head("Any areas already in mind?", two ? "Tell us you’re open to suggestions, or choose the communities you are considering in each city." : "Tell us you’re open to suggestions, or choose the communities you are considering.") +
+      `<div class="opts openchip">${opt("community_mode", "open_to_suggestions", "I’m open to suggestions", open)}</div>
+       <div class="cgrid ${two ? "two" : ""}">${cities.map(group).join("")}</div>`;
   },
 
   goals: () => {
@@ -900,22 +869,9 @@ function renderProgress(step){
   const pct = step === "result" ? 100 : i < 0 ? 0 : Math.round(i / n * 100);
   $("#pfill").style.width = pct + "%"; $("#pdot").style.left = pct + "%";
   $("#counter").textContent = i >= 0 ? `Question ${String(i + 1).padStart(2, "0")} / ${n}` : step === "result" ? "Your result" : "";
-  renderStepper(pct);
+
 }
-/* The design's stepper (.page header). Same geometry as the Figma file; only the position moves with progress. */
-function renderStepper(pct){
-  const page = $(".page"); if (!page) return;
-  page.querySelectorAll("[role=progressbar]").forEach(el => el.setAttribute("aria-valuenow", pct));
-  $(".track__fill", page).style.width = pct + "%";
-  $(".track__now", page).style.left = pct + "%";
-  $(".track__pct", page).style.left = pct + "%";
-  $(".track__pct", page).textContent = pct + "%";
-  const railL = 63.82, railW = 102, x = railL + railW * pct / 100;   // mobile track, px from the Figma artboard
-  $(".ms-fill", page).style.width = (railW * pct / 100) + "px";
-  $(".ms-now", page).style.left = x + "px";
-  $(".ms-pct", page).style.left = (x - 12) + "px";
-  $(".ms-pct", page).textContent = pct + "%";
-}
+
 $("#intro-cta").addEventListener("click", () => go(1));
 /* Back / Next live under the question. The intro uses the design's own CTA; the result board carries its own buttons. */
 function navHtml(step){
@@ -1028,7 +984,8 @@ function ddSet(city){                      // city id to open that list, null to
   const was = UI.ddOpen;
   UI.ddOpen = city; UI.search = "";
   ddRerender();
-  if (city) $(".csearch", ddOpenEl())?.focus(); else if (was) $(`.dd[data-city="${was}"] .trigger`)?.focus();
+  if (city){ $(".menu", ddOpenEl())?.scrollIntoView({ block:"nearest" }); $(".csearch", ddOpenEl())?.focus({ preventScroll:true }); }
+  else if (was) $(`.dd[data-city="${was}"] .trigger`)?.focus();
 }
 function ddToggleCommunity(id){
   if (A.community_ids.includes(id)) A.community_ids = A.community_ids.filter(x => x !== id); else A.community_ids.push(id);
@@ -1043,7 +1000,7 @@ $("#main").addEventListener("click", e => {
   if (b.dataset.untag){ ddToggleCommunity(b.dataset.untag); ddRerender(); return; }
   if (b.dataset.clear){                                                                  // clears that city's picks only
     const city = b.dataset.clear;
-    A.community_ids = A.community_ids.filter(id => CATALOGUE.find(c => c.id === id)?.city !== city);
+    A.community_ids = A.community_ids.filter(id => { const c = CATALOGUE.find(x => x.id === id); return !c || c.city !== city || isTop(c); });   // the listed top picks are untouched
     A.community_mode = A.community_ids.length ? "selected" : "skipped";
     resetAfter("communities"); ddRerender(); $(".csearch", ddOpenEl())?.focus(); return; }
   if (b.dataset.done){ ddSet(null); return; }
